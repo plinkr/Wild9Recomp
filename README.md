@@ -13,15 +13,14 @@ Static recompilation and native PC port of Wild 9 (PlayStation 1, NTSC-U SLUS-00
 <div align="center">
   <p style="max-width:900px; margin:0 auto;">Screenshots (click a thumbnail to view full size):</p>
   <div style="margin-top:12px; overflow-x:auto; white-space:nowrap; padding:8px 4px; -webkit-overflow-scrolling:touch;">
-    <a href="https://github.com/user-attachments/assets/7784e243-98aa-4e82-9107-4bdabb7146bc" target="_blank" rel="noopener">
-      <img src="https://github.com/user-attachments/assets/7784e243-98aa-4e82-9107-4bdabb7146bc" width="280" style="display:inline-block; margin-right:8px; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.12);" alt="Level 4" />
+    <a href="https://github.com/user-attachments/assets/bdacfe2e-60b1-47cf-bed4-f7b5397a4e80" target="_blank" rel="noopener">
+      <img src="https://github.com/user-attachments/assets/bdacfe2e-60b1-47cf-bed4-f7b5397a4e80" width="280" style="display:inline-block; margin-right:8px; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.12);" alt="Bombopolis" />
     </a>
-    <a href="https://github.com/user-attachments/assets/5e9e5a1a-76ab-438c-8e88-df57aa4a49e4" target="_blank" rel="noopener">
-      <img src="https://github.com/user-attachments/assets/5e9e5a1a-76ab-438c-8e88-df57aa4a49e4" width="280" style="display:inline-block; margin-right:8px; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.12);" alt="Level 1" />
+    <a href="https://github.com/user-attachments/assets/bb113b03-9ba0-4f55-a54d-7f252bd95ee3" target="_blank" rel="noopener">
+      <img src="https://github.com/user-attachments/assets/bb113b03-9ba0-4f55-a54d-7f252bd95ee3" width="280" style="display:inline-block; margin-right:8px; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.12);" alt="Crystal Mine" />
     </a>
   </div>
 </div>
-
 
 ## Overview
 
