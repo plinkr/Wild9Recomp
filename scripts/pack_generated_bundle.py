@@ -16,6 +16,7 @@ from typing import cast
 SCHEMA = 1
 DEFAULT_OUT = "generated-bundle.tar.gz"
 JAPANESE_TEXT = "wild9_japanese_text.c"
+BLOCK_DELTA = "wild9_block_delta_data.c"
 JP_DISC_SHA256 = "eea7bbe08ac2f650b3e336cd536c00ee78aaa1a07f5b900743aade4853549e09"
 
 
@@ -84,8 +85,14 @@ def main() -> int:
         help="Wildroid 9 (Japan) .cue: (re)extract the Japanese text into "
         + f"generated/{JAPANESE_TEXT} before packing",
     )
+    _ = parser.add_argument(
+        "--macsheen-delta",
+        help="W9BD file from Wild9-Map-Exporter replace-delta: (re)write it into "
+        + f"generated/{BLOCK_DELTA} before packing (the Mac'Sheen mod)",
+    )
     args = parser.parse_args()
     jp_disc = cast("str | None", args.jp_disc)
+    macsheen_delta = cast("str | None", args.macsheen_delta)
 
     root = pathlib.Path(__file__).resolve().parent.parent
     generated = root / "generated"
@@ -118,6 +125,27 @@ def main() -> int:
             f"warning: generated/{JAPANESE_TEXT} is missing; builds from this bundle "
             + "show English when Japanese is selected. "
             + "Pass --jp-disc '<Wildroid 9 .cue>'.",
+            file=sys.stderr,
+        )
+
+    block_delta = generated / BLOCK_DELTA
+    if macsheen_delta:
+        _ = subprocess.run(
+            [
+                sys.executable,
+                str(root / "tools" / "embed_block_delta.py"),
+                "--delta",
+                macsheen_delta,
+                "--output",
+                str(block_delta),
+            ],
+            check=True,
+        )
+    if not block_delta.is_file():
+        print(
+            f"warning: generated/{BLOCK_DELTA} is missing; builds from this bundle "
+            + "cannot enable the Mac'Sheen mod. "
+            + "Pass --macsheen-delta '<macsheen_all.w9bd>'.",
             file=sys.stderr,
         )
 
@@ -169,6 +197,7 @@ def main() -> int:
     print(f"  game_toml      {toml_sha[:16]}...")
     print(f"  disc           {cue_name} sha1={disc_sha1[:16]}...")
     print(f"  japanese text  {'yes' if japanese.is_file() else 'no'}")
+    print(f"  block delta    {'yes' if block_delta.is_file() else 'no'}")
     print(f"  {len(files)} file(s), {output.stat().st_size / 1e6:.1f} MB")
     print()
     return 0

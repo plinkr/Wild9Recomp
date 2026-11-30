@@ -20,6 +20,9 @@
 
 *.bin
 *.cue
+# Block deltas and the packages that carry them hold game-derived data.
+*.w9bd
+*.psxmod
 *.iso
 *.img
 *.sub

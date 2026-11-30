@@ -1,0 +1,22 @@
+format_version = 7
+id = "wild9.gameplay.macsheen"
+version = "1.0.0"
+name = "Mac'Sheen"
+author = "Wild9Recomp"
+description = "Plays every level as Mac'Sheen instead of Wex, using the original USA disc."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SLUS-00425"
+
+[[feature]]
+id = "macsheen"
+name = "Play as Mac'Sheen"
+description = "Replaces Wex with Mac'Sheen in every level: on foot, on the bikes and mounts, and at the checkpoints. The FMVs still show Wex. The changed level data is rebuilt in memory from your own disc while each level loads, and only when the original data matches."
+group = "Gameplay"
+default_enabled = false
+
+[[plugin]]
+feature = "macsheen"
+id = "wild9.block_delta"

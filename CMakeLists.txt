@@ -93,6 +93,19 @@ else()
     message(STATUS "Wild9: no generated/wild9_japanese_text.c - Japanese falls back to English")
 endif()
 
+# Mac'Sheen mod (wild9.block_delta): the W9BD delta is game-derived as well, so
+# it also comes only from generated/; without it the mod leaves the game stock.
+set(WILD9_BLOCK_DELTA "${CMAKE_CURRENT_SOURCE_DIR}/generated/wild9_block_delta_data.c")
+if(EXISTS "${WILD9_BLOCK_DELTA}")
+    target_sources(psx-runtime PRIVATE "${WILD9_BLOCK_DELTA}")
+    # Only the plugin reads it, so adding or removing the data rebuilds one file.
+    set_property(SOURCE "${CMAKE_CURRENT_SOURCE_DIR}/src/mods/wild9_block_delta_plugin.c"
+        APPEND PROPERTY COMPILE_DEFINITIONS WILD9_HAVE_BLOCK_DELTA=1)
+    message(STATUS "Wild9: Mac'Sheen block delta linked (${WILD9_BLOCK_DELTA})")
+else()
+    message(STATUS "Wild9: no generated/wild9_block_delta_data.c - the Mac'Sheen mod stays off")
+endif()
+
 foreach(_PSX_RUNTIME_CONFIG game.toml game_options.toml)
     if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${_PSX_RUNTIME_CONFIG}")
         add_custom_command(TARGET psx-runtime POST_BUILD

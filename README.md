@@ -110,6 +110,7 @@ All mods are set up from the **Mods** tab in the launcher before starting the ga
 - **CD Speed** and **Fast Loading:** Shorter loading times. Both are off by default; `4` is the recommended multiplier, and very high values can stall a load.
 - **Debug Overlay:** Shows the game's built-in performance counters (CPU, GPU, memory, draw calls).
 - **Developer Level Select:** Opens the developers' hidden level select instead of the main menu. Pick a level with `Start` or `Cross`, or choose **MAL MENU** to go to the normal menu. A few entries load nothing because their data isn't on the disc.
+- **Play as Mac'Sheen:** Replaces Wex with Mac'Sheen in every level, on foot, on the bikes and mounts, and at the checkpoints. The FMVs still show Wex. The changed level data is rebuilt in memory from your own disc as each level loads, so you still only need the USA disc. Off by default.
 - **Collision Boxes:** Shows the hitboxes of Wex, enemies, bosses and projectiles, even through walls. It also shows the hidden warps in Wreckage and Drench. You choose which groups to show.
 - **Gameplay Cheats:** See [Cheats](#cheats).
 
@@ -233,10 +234,11 @@ They need CMake, Ninja, a C/C++ compiler, Python 3, and ImageMagick (AppImage on
 CI builds use a pre-generated bundle of the recompiled C code instead of a disc image. Create it with:
 
 ```bash
-python3 scripts/pack_generated_bundle.py --jp-disc "<your Wildroid 9 (Japan) .cue>"
+python3 scripts/pack_generated_bundle.py --jp-disc "<your Wildroid 9 (Japan) .cue>" \
+    --macsheen-delta "<macsheen_all.w9bd>"
 ```
 
-`--jp-disc` also extracts the Japanese text and font from a Wildroid 9 disc into `generated/wild9_japanese_text.c`. That file is compiled in when present and must never be committed.
+`--jp-disc` also extracts the Japanese text and font from a Wildroid 9 disc into `generated/wild9_japanese_text.c`. `--macsheen-delta` writes the W9BD block delta made by Wild9-Map-Exporter (`w9map replace-delta`) into `generated/wild9_block_delta_data.c` (`tools/embed_block_delta.py`). Both files are game data: they are compiled in when present and must never be committed. Without the delta, enabling the Mac'Sheen mod has no effect and the game loads its original levels.
 
 CI downloads the bundle using these repository secrets:
 

@@ -22,6 +22,11 @@ SCHEMA = 1
 MANIFEST_NAME = "generated-bundle.json"
 GEN_MARKER = "generated/SLUS_004.25_dispatch.c"
 MAX_BUNDLE_BYTES = 512 * 1024 * 1024
+# Game data the build links when the bundle carries it (see CMakeLists.txt).
+OPTIONAL_DATA = (
+    ("wild9_japanese_text.c", "japanese text"),
+    ("wild9_block_delta_data.c", "Mac'Sheen block delta"),
+)
 
 MISSING_URL_HELP = """\
 fetch_generated_bundle: PSXRECOMP_GENERATED_BUNDLE_URL is not set.
@@ -346,6 +351,9 @@ def main() -> int:
         _ = shutil.copytree(staging / "generated", generated)
 
     print(f"  {GEN_MARKER} is in place")
+    for name, what in OPTIONAL_DATA:
+        state = "yes" if (generated / name).is_file() else "no (feature off)"
+        print(f"  {what}: {state}")
     return 0
 
 
