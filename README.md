@@ -263,3 +263,4 @@ Wild 9 has no overlay executables, all game code lives in `SLUS_004.25`, and lev
 ### Disclaimer
 
 This is an unofficial fan project. Wild 9 is a trademark of Shiny Entertainment and Interplay. No copyrighted game files or Sony BIOS dumps are included or distributed.
+The Wild 9 (c) 1998 Shiny.
