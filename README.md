@@ -247,11 +247,15 @@ CI downloads the bundle using these repository secrets:
 | `PSXRECOMP_GENERATED_BUNDLE_URL` | Direct URL to `generated-bundle.tar.gz` |
 | `PSXRECOMP_BUNDLE_TOKEN` | Read token for the bundle repository |
 
-### Notes
-
-Wild 9 has no overlay executables, all game code lives in `SLUS_004.25`, and level data is streamed from `W9.CDD` and `W9.IDX`. For that reason `packaging/release/game.toml` sets `overlay_cache = false`.
-
 ---
+
+## Join the Wild 9 Community
+
+Looking for other people who love this 90s classic? Join the [Wild 9 Discord server](https://discord.gg/K6rAR5SH3)!
+
+It's a place where fans can share knowledge, speedrunning strategies and guides, discover secrets, discuss glitches, explore lost media, and keep the Wild 9 community alive.
+
+**Note:** This is an independent community server, not owned or managed by me. It has been around since before the Wild9Recomp and Wild9-Decompilation projects began. Everyone is welcome, whether you're a speedrunner, a casual player, or simply a fan of the game.
 
 ## Licenses & Credits
 
